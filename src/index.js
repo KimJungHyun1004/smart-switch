@@ -6,8 +6,14 @@ const SMART_SWITCH_PACKAGE = "com.sec.android.easyMover";
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.sec.android.easyMover";
 
 // Android Chrome Intent URL
+// action + category=LAUNCHER makes Android resolve this to the app's main
+// launcher activity when it's installed. Without these, Android has nothing
+// to match against and silently falls back to the Play Store URL every time,
+// even when the app is already installed.
 const SMART_SWITCH_INTENT =
   "intent://#Intent;" +
+  "action=android.intent.action.MAIN;" +
+  "category=android.intent.category.LAUNCHER;" +
   "package=" + SMART_SWITCH_PACKAGE + ";" +
   "S.browser_fallback_url=" + encodeURIComponent(PLAY_STORE_URL) + ";" +
   "end";
